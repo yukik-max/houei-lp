@@ -13,16 +13,29 @@
 .pt_img img.pos-left { object-position: left center; }
 .hero_caption { position: absolute; z-index: 2; right: 24px; bottom: 22px; font-size: 11px; letter-spacing: .08em; color: rgba(255, 255, 255, .85); }
 
-/* ========== 価格の帯 ========== */
-.pricebar { padding: 34px 0 26px; background: var(--white); border-bottom: 1px solid var(--line); }
-.pricebar_inr { display: grid; grid-template-columns: repeat(4, 1fr); }
+/* ファーストビュー・予約見出しの注意書き（建物見学は完成後） */
+.hero_notice { display: inline-block; margin-top: 12px; padding: 6px 12px; background: rgba(255, 255, 255, .1); border-left: 3px solid var(--gold-light); font-size: 14px; font-weight: 700; letter-spacing: .04em; color: var(--gold-light); line-height: 1.6; }
+.entry_notice { margin-top: 14px; font-size: 15px; font-weight: 700; letter-spacing: .04em; color: var(--gold-light); }
+.hero_visual img.pos-house { object-position: center 62%; }
+
+/* ========== 価格の帯（左）＋お支払い例（右） ========== */
+.pricebar { padding: 44px 0 40px; background: var(--white); border-bottom: 1px solid var(--line); }
+.pricebar_wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 3.5vw, 48px); align-items: center; }
+.pricebar_inr { display: grid; grid-template-columns: 1fr 1fr; row-gap: 22px; }
+.pricebar_item:nth-child(3) { border-left: 0; }
+.pricebar_pay .eyebrow { margin-bottom: 4px; }
+.pricebar_pay_title { margin-bottom: 14px; font-family: var(--serif); font-weight: 600; font-size: 22px; letter-spacing: .1em; color: var(--ink); }
+.pricebar_pay .loan_main { padding: 24px 18px; }
+.pricebar_pay .loan_amount strong { font-size: 52px; }
+.pricebar_pay .loan_cond dt, .pricebar_pay .loan_cond dd { padding: 10px 14px; font-size: 13.5px; }
+.pricebar_pay .loan_cond > div { grid-template-columns: 8em 1fr; }
+.pricebar_pay .loan_note { margin-top: 12px; font-size: 12px; line-height: 1.8; }
 .pricebar_item { padding: 4px 16px; text-align: center; line-height: 1.4; }
 .pricebar_item + .pricebar_item { border-left: 1px solid var(--line); }
 .pricebar_item span { display: block; font-size: 12px; letter-spacing: .16em; color: var(--muted); }
 .pricebar_item strong { display: block; margin-top: 6px; font-family: var(--en); font-weight: 500; font-size: 40px; color: var(--ink); letter-spacing: .02em; }
 .pricebar_item small { margin-left: 4px; font-family: var(--sans); font-size: 14px; }
 .pricebar_item--em strong { color: var(--brick); }
-.pricebar_note { margin-top: 14px; text-align: center; font-size: 12px; color: var(--muted); line-height: 1.8; }
 
 /* ========== 来場特典（3ステップ） ========== */
 .campaign .sec_title small { display: block; margin-top: 8px; color: var(--brick); }
@@ -53,6 +66,7 @@
 .bonus_list { display: grid; grid-template-columns: repeat(3, 1fr); }
 .bonus_list li { display: flex; flex-direction: column; justify-content: center; padding: 26px 22px; font-family: var(--serif); font-weight: 600; font-size: 18px; line-height: 1.6; color: var(--ink); text-align: center; }
 .bonus_list li + li { border-left: 1px solid var(--line); }
+.bonus_img { display: block; width: 120px; height: 120px; margin: 0 auto 12px; object-fit: contain; background: #fff; }
 .bonus_brand { font-family: var(--sans); font-weight: 500; font-size: 12px; letter-spacing: .16em; color: var(--gold); }
 
 /* ========== 5つの特徴 ========== */
@@ -70,6 +84,9 @@
 .pt_grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .pt_grid li { padding: 30px 28px; background: var(--white); border-top: 1px solid var(--gold); }
 .pt_grid h3 { font-size: 19px; }
+.pt_grid_img { margin: -30px -28px 22px; }
+.pt_grid_img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.pt_grid_img button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 
 /* ========== 間取り ========== */
 .plan { padding: 120px 0; background: var(--white); }
@@ -114,6 +131,7 @@
 /* ========== タブレット・スマホ ========== */
 @media (max-width: 1080px) {
     .bonus { grid-template-columns: 1fr; }
+    .pricebar_wrap { grid-template-columns: 1fr; }
 }
 @media (max-width: 767px) {
     .hero_gift_main { font-size: 16px; }
@@ -121,9 +139,12 @@
     .hero_gift_main span { white-space: nowrap; }
 .pt_img img.pos-left { object-position: left center; }
 .hero_caption { right: 12px; bottom: 10px; font-size: 10px; }
-    .pricebar { padding: 22px 0 18px; }
-    .pricebar_inr { grid-template-columns: 1fr 1fr; row-gap: 16px; }
-    .pricebar_item:nth-child(3) { border-left: 0; }
+    .pricebar { padding: 26px 0 30px; }
+    .pricebar_wrap { grid-template-columns: 1fr; gap: 26px; }
+    .pricebar_inr { row-gap: 16px; }
+    .pricebar_pay .loan_amount strong { font-size: 46px; }
+    .hero_notice { font-size: 13px; }
+    .hero_visual img.pos-house { object-position: center 38%; }
     .pricebar_item strong { font-size: 32px; }
     .steps_lead { margin: -16px 0 24px; font-size: 15px; }
     .steps { grid-template-columns: 1fr; gap: 26px; }

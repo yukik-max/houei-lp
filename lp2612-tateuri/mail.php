@@ -35,13 +35,14 @@ if (!empty($_POST["_gotcha"])) { done(200, "OK", $isAjax); }
 
 /* 改行を除去（メールヘッダへの混入防止）。自由記入欄のみ改行を残す */
 function v($k) { return isset($_POST[$k]) ? trim(str_replace(["\r", "\n"], " ", (string)$_POST[$k])) : ""; }
-$date = v("date"); $time = v("time"); $adults = v("adults"); $kids = v("kids"); $ages = v("ages");
+$venue = v("venue"); $date = v("date"); $time = v("time"); $adults = v("adults"); $kids = v("kids"); $ages = v("ages");
 $timing = v("timing"); $land = v("land"); $agree = v("agree");
 $name = v("name"); $kana = v("kana"); $address = v("address"); $tel = v("tel"); $email = v("email"); $source = v("source");
 $message = isset($_POST["message"]) ? trim((string)$_POST["message"]) : "";
 
 /* 必須チェック */
 $errors = [];
+if ($venue === "")  $errors[] = "ご希望の会場";
 if ($date === "")   $errors[] = "ご希望日";
 if ($time === "")   $errors[] = "ご希望の時間";
 if ($adults === "") $errors[] = "ご来場人数（大人）";
@@ -57,7 +58,8 @@ if ($source === "") $errors[] = "お申込みのきっかけ";
 if ($errors) { done(400, "入力エラー：" . implode("、", $errors), $isAjax); }
 
 /* 本文 */
-$body  = "ホーエーホーム {$CAMPAIGN}（柳川展示場）のご来場予約がありました。\n\n";
+$body  = "ホーエーホーム {$CAMPAIGN}（{$venue}）のご来場予約がありました。\n\n";
+$body .= "■ ご希望の会場：{$venue}\n";
 $body .= "■ ご希望日　　：{$date}\n";
 $body .= "■ ご希望時間　：{$time}\n";
 $body .= "■ ご来場人数　：大人 {$adults}／お子さま " . ($kids !== "" ? $kids : "0名") . "\n";
@@ -76,7 +78,7 @@ $body .= "ページ　：" . (isset($_SERVER["HTTP_REFERER"]) ? $_SERVER["HTTP_R
 
 if ($TO === "") { done(500, "送信先が未設定です。お手数ですがお電話ください。", $isAjax); }
 
-$subject = "【建売モデルハウス来場予約】{$name} 様（{$date} {$time}）";
+$subject = "【建売モデルハウス来場予約】{$name} 様（{$venue} {$date} {$time}）";
 $headers  = "From: " . mb_encode_mimeheader($FROM_NAME) . " <{$FROM}>\r\n";
 $headers .= "Reply-To: " . mb_encode_mimeheader($name) . " <{$email}>\r\n";
 if ($BCC !== "") { $headers .= "Bcc: {$BCC}\r\n"; }
